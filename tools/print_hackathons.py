@@ -369,6 +369,78 @@ def burn_atlas(m):
 <path d="M157 24v80m6-80v80" stroke="#72684f" stroke-width=".85" opacity=".7"/>'''
 
 
+def vault(m):
+    # The dial unlocks the round door: bolts draw in, the door folds onto
+    # its hinge, and the flag rises out of the compartment it hid.
+    dial = m.tween('rotate', [0, 0, 540, 720, 720], 10, transform=True,
+                   times=[0, .42, .58, .72, 1], eased=True)
+    door = m.tween('scale', ['0.05 1', '0.05 1', '1 1', '1 1', '0.05 1', '0.05 1'], 10,
+                   transform=True, times=[0, .20, .30, .80, .90, 1], eased=True)
+    bolts = m.tween('scale', ['0.8 0.8', '0.8 0.8', '1 1', '1 1', '0.8 0.8', '0.8 0.8'], 10,
+                    transform=True, times=[0, .30, .42, .72, .80, 1], eased=True)
+    hoist = m.tween('translate', ['0 0', '0 0', '0 80', '0 80', '0 0'], 10,
+                    transform=True, times=[0, .10, .20, .90, 1], eased=True)
+    flutter = m.tween('d', [
+        'M99 29C112 33 125 35 138 30V44C125 48 112 47 99 43Z',
+        'M99 29C111 24 124 22 138 28V42C124 46 111 44 99 43Z'], 1.8, eased=True)
+    handles = tuple(-math.pi / 2 + i * math.tau / 3 for i in range(3))
+    ticks = ''.join(f'<path d="M{polar(13.8, a)}L{polar(16.4, a)}"/>'
+                    for a in (i * math.tau / 12 for i in range(12)))
+    spokes = ''.join(f'<path d="M{polar(5.5, a)}L{polar(13.5, a)}"/>' for a in handles)
+    knobs = ''.join(f'<circle cx="{num(14.8 * math.cos(a))}" cy="{num(14.8 * math.sin(a))}" r="2.6"/>'
+                    for a in handles)
+    tabs = ''.join(f'<rect x="-2.4" y="-47" width="4.8" height="5" rx="1.5" transform="rotate({i * 45})"/>'
+                   for i in range(8))
+    return f'''<defs><clipPath id="vault-in"><circle cx="110" cy="57" r="42"/></clipPath></defs>
+<g fill="none" stroke="#8fa8bd" stroke-width=".8" opacity=".5">
+  <ellipse cx="110" cy="57" rx="86" ry="56" stroke-dasharray="1 5"/>
+  <path d="M206 20v9m-4.5-4.5h9M304 94v9m-4.5-4.5h9"/>
+</g>
+<path d="M16 110.5h288" stroke="#9fb4c4" stroke-width=".9" opacity=".55"/>
+<g fill="none" stroke-width="1.4" opacity=".85">
+  <path d="M238 21 249.3 40.5H226.7Z" stroke="#7fb2e6"/>
+  <path d="M302 57 295 69.1 281 69.1 274 57 281 44.9 295 44.9Z" stroke="#eb93b8"/>
+  <path d="M250 74 262.4 83 257.6 97.5 242.4 97.5 237.6 83Z" stroke="#84d7a2"/>
+</g>
+<g stroke="#e9d7b1" stroke-width="1.4">
+  <rect x="44" y="10" width="132" height="94" rx="7" fill="#41617d"/>
+  <rect x="49" y="15" width="122" height="84" rx="3" fill="none" stroke-width=".7" opacity=".55"/>
+  <rect x="154" y="74" width="18" height="13" rx="1.5" fill="none" stroke-width=".7"/>
+  <path d="M157 78h12m-12 3.5h12m-12 3.5h7" stroke-width=".55" opacity=".8"/>
+  <path d="M58 104v6h10v-6M152 104v6h10v-6" fill="#35526b"/>
+</g>
+<circle cx="110" cy="57" r="42" fill="#12293d" stroke="#e9d7b1" stroke-width="1.4"/>
+<circle cx="110" cy="57" r="37" fill="none" stroke="#e9d7b1" stroke-width=".7" stroke-dasharray="2 4" opacity=".6"/>
+<g clip-path="url(#vault-in)"><g transform="translate(0 0)">{hoist}
+  <path d="M98 99V25" fill="none" stroke="#e9d7b1" stroke-width="2.2"/>
+  <circle cx="98" cy="23" r="3.2" fill="#e9d7b1"/>
+  <path d="M99 29C112 33 125 35 138 30V44C125 48 112 47 99 43Z" fill="#dd6a4e" stroke="#f0d9b0" stroke-width=".9">{flutter}</path>
+</g></g>
+<g transform="translate(68 57)"><g transform="scale(0.05 1)">{door}
+  <circle cx="42" r="42" fill="#41617d" stroke="#e9d7b1" stroke-width="1.5"/>
+  <circle cx="42" r="35" fill="none" stroke="#e9d7b1" stroke-width=".7" opacity=".55"/>
+  <g transform="translate(42)"><g transform="scale(0.8 0.8)">{bolts}
+    <g fill="#5d7f9a" stroke="#e9d7b1" stroke-width=".8">{tabs}</g>
+  </g></g>
+  <path d="M42-23 38.4-16.4h7.2Z" fill="#d9a05b" stroke="#26405c" stroke-width=".7"/>
+  <g transform="translate(42)"><g>{dial}
+    <circle r="17" fill="#2f4b66" stroke="#e9d7b1" stroke-width="1.3"/>
+    <g fill="none" stroke="#e9d7b1" stroke-width=".8">{ticks}</g>
+    <g fill="none" stroke="#e9d7b1" stroke-width="2.6" stroke-linecap="round">{spokes}</g>
+    <g fill="#d9a05b" stroke="#26405c" stroke-width=".7">{knobs}</g>
+    <circle r="5.2" fill="#21394f" stroke="#e9d7b1" stroke-width="1.1"/>
+    <circle r="1.7" fill="#d9a05b"/>
+  </g></g>
+</g></g>
+<g fill="#54768f" stroke="#e9d7b1" stroke-width="1">
+  <rect x="60" y="29" width="15" height="12" rx="3"/>
+  <rect x="60" y="73" width="15" height="12" rx="3"/>
+</g>
+<g fill="#21394f" stroke="#e9d7b1" stroke-width=".7">
+  <circle cx="67.5" cy="35" r="2.1"/><circle cx="67.5" cy="79" r="2.1"/>
+</g>'''
+
+
 @dataclass(frozen=True)
 class Stamp:
     number: str
@@ -393,6 +465,9 @@ STAMPS = (
     Stamp('09','orbit','CosmoH',('#1e2f44','#31545f'), 'Спутник проходит за планетой и возвращается на свет.',orbit),
     Stamp('10', 'contact', 'AUSG', ('#ded1ae', '#b09c7d'), 'Антенна поворачивается, пока указатель проходит окна связи.', contact_sheet),
     Stamp('11', 'atlas', 'OMLP', ('#3d5951', '#68775e'), 'В атласе гари шторка совмещает спектральный отпечаток с картой степеней повреждения.', burn_atlas),
+    Stamp('12', 'ctf365', 'CTF365', ('#2c4763', '#1a3149'),
+          'Кодовый диск сейфа проворачивается, дверь открывается, внутри поднимается флаг.',
+          vault, 28),
 )
 
 
