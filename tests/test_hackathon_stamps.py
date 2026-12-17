@@ -1,4 +1,4 @@
-"""Check each event's repo links, printed stamps and reduced-motion alternatives."""
+"""Check each event's links, printed stamps and reduced-motion alternatives."""
 
 import unittest
 from html.parser import HTMLParser
@@ -57,6 +57,8 @@ class StampTests(unittest.TestCase):
               'Green-Challenge', '3D-DIT-Distillation']),
             ('КосмоХакатон 2026', 'cosmohack.svg', [], ['CosmoH', 'AUSG', 'OMLP']),
             ('AI Challenge 2026', 'ai-challenge.svg', ['https://aiijc.com/ru/'], ['QAOA']),
+            ('«Кибербезопасность в финансах» 2026', 'ctf365.svg',
+             ['https://365.hackerlab.pro'], ['CTF365']),
         ]
         by_name = {stamp.name: stamp for stamp in STAMPS}
         self.assertCountEqual([name for *_, names in events for name in names], by_name.keys())
@@ -75,7 +77,12 @@ class StampTests(unittest.TestCase):
             for name, card in zip(names, group['cards']):
                 with self.subTest(stamp=name):
                     stamp = by_name[name]
-                    self.assertEqual(card['href'], 'https://github.com/overbaffe1/' + name)
+                    if name == 'CTF365':
+                        # Единственная карточка, ведущая в альбом, а не в репозиторий.
+                        self.assertEqual(card['href'], 'exhibits/ctf365-certificate.pdf')
+                        self.assertTrue((ROOT / card['href']).is_file())
+                    else:
+                        self.assertEqual(card['href'], 'https://github.com/overbaffe1/' + name)
                     self.assertEqual(card['alt'], f'{stamp.number} · {name}')
                     self.assertEqual(card['media'], '(prefers-reduced-motion: no-preference)')
                     for attr, moving in [('src', False), ('srcset', True)]:

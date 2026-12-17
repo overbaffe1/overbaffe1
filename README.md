@@ -11,7 +11,7 @@
 
 Я пишу на Python(и не только), строю 3D-сцены, разбираю журналы ИИ-агентов и участвую в хакатонах пока учусь в магистратуре.
 
-**В альбоме:** [01 · Маяк](#01--маяк-на-слайде) · [02 · Кристалл](#02--восемь-граней-внутри-readme) · [03–11 · Хакатоны](#участие-в-хакатонах)
+**В альбоме:** [01 · Маяк](#01--маяк-на-слайде) · [02 · Кристалл](#02--восемь-граней-внутри-readme) · [03–12 · Хакатоны](#участие-в-хакатонах)
 
 ## 01 · Маяк на слайде
 
@@ -148,6 +148,17 @@ endsolid field_crystal
   <a href="https://github.com/overbaffe1/QAOA"><picture>
     <source media="(prefers-reduced-motion: no-preference)" srcset="assets/hackathons/07-relief.svg">
     <img src="assets/hackathons/07-relief-still.svg" width="268" alt="07 · QAOA">
+  </picture></a>
+</p>
+
+<h3 align="center"><picture><img src="art/dividers/ctf365.svg" width="640" alt=""></picture><br><a href="https://365.hackerlab.pro">«Кибербезопасность в финансах» 2026</a></h3>
+
+<p align="center">Команда «Звоночек счастья» заняла 54-е место примерно из 349 команд: 4400 баллов и 22 задачи из 24. Две нерешённые — самые сложные: их смогли решить лишь около пятидесяти команд. Клик по марке открывает сертификат участника.</p>
+
+<p align="center">
+  <a href="exhibits/ctf365-certificate.pdf"><picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="assets/hackathons/12-ctf365.svg">
+    <img src="assets/hackathons/12-ctf365-still.svg" width="268" alt="12 · CTF365">
   </picture></a>
 </p>
 
