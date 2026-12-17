@@ -441,6 +441,78 @@ def vault(m):
 </g>'''
 
 
+def maze(m):
+    # A mouse threads the circular maze to the exit and scurries back out.
+    # Headings are unwrapped so the turn-arounds never spin the wrong way.
+    path = [(216, 58), (193, 58), (182, 30), (160, 16), (150, 23), (132, 30),
+            (117, 48), (124, 58), (136, 70), (148, 76), (150, 72), (150, 58)]
+    route = path + [path[-1]] + path[-2::-1] + [path[0]]
+    heads = []
+    for a, b in zip(route, route[1:-1]):
+        ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+        if heads:
+            while ang - heads[-1] > 180:
+                ang -= 360
+            while ang - heads[-1] < -180:
+                ang += 360
+        heads.append(ang)
+    heads.append(heads[-1])          # pause at the entrance, facing outward
+    heads.append(180.0)              # final turn: face the maze again
+    times = ([i * .44 / 11 for i in range(12)] + [.50] +
+             [.54 + .41 * k / 10 for k in range(11)] + [1.0])
+    run = m.tween('translate', [xy(*p) for p in route], 10,
+                  transform=True, times=times, eased=True)
+    turn = m.tween('rotate', [num(h) for h in heads], 10,
+                   transform=True, times=times, eased=True)
+    wiggle = m.tween('d', ['M-7 1q-6 5-13 2', 'M-7 1q-6-4-13 0'], 1.15, eased=True)
+
+    def ring(r, gap):
+        a0, a1 = math.radians(gap + 14), math.radians(gap + 346)
+        return (f'M{xy(150 + r * math.cos(a0), 58 + r * math.sin(a0))}'
+                f'A{r} {r} 0 1 1 {xy(150 + r * math.cos(a1), 58 + r * math.sin(a1))}')
+
+    def wall(angle, r1, r2):
+        a = math.radians(angle)
+        return (f'M{xy(150 + r1 * math.cos(a), 58 + r1 * math.sin(a))}'
+                f'L{xy(150 + r2 * math.cos(a), 58 + r2 * math.sin(a))}')
+
+    rings = ''.join(f'<path d="{ring(r, g)}"/>' for r, g in
+                    ((50, 0), (38, -90), (26, 180), (14, 90)))
+    walls = ''.join(f'<path d="{wall(*w)}"/>' for w in
+                    ((140, 38, 50), (60, 38, 50), (-30, 26, 38), (120, 26, 38),
+                     (30, 14, 26), (-150, 14, 26)))
+    trail = 'M' + 'L'.join(xy(*p) for p in path)
+    return f'''<g fill="none" stroke="#8fa8bd" stroke-width=".8" opacity=".5">
+  <circle cx="150" cy="58" r="57" stroke-dasharray="1 5"/>
+  <path d="M46 26v9m-4.5-4.5h9M58 92v9m-4.5-4.5h9M272 24v9m-4.5-4.5h9M286 92v9m-4.5-4.5h9"/>
+</g>
+<path d="{trail}" fill="none" stroke="#e9d7b1" stroke-width=".7" stroke-dasharray="1 5" opacity=".45"/>
+<g fill="none" stroke="#e9d7b1" stroke-linecap="round">
+  <g stroke-width="2.1">{rings}</g>
+  <g stroke-width="1.4">{walls}</g>
+</g>
+<circle cx="150" cy="58" r="7" fill="none" stroke="#e9d7b1" stroke-width="1" stroke-dasharray="2 3" opacity=".8"/>
+<circle cx="150" cy="58" r="2" fill="#d9a05b"/>
+<g fill="#d9a05b" stroke="#7a5230" stroke-width=".9">
+  <circle cx="186" cy="76" r="3.4"/><circle cx="126" cy="84" r="3.4"/>
+</g>
+<g fill="none" stroke="#f3d9a0" stroke-width=".7">
+  <circle cx="186" cy="76" r="1.5"/><circle cx="126" cy="84" r="1.5"/>
+</g>
+<path d="M164 44h12l-6-9Z" fill="#e8c66a" stroke="#7a5230" stroke-width=".9"/>
+<g fill="#7a5230"><circle cx="169" cy="41.5" r="1.2"/><circle cx="171.6" cy="43" r=".8"/></g>
+<g transform="translate(216 58)">{run}<g transform="rotate(180)">{turn}
+  <path d="M-7 1q-6 5-13 2" fill="none" stroke="#2c3e50" stroke-width="1.3" stroke-linecap="round">{wiggle}</path>
+  <ellipse rx="7.6" ry="5.3" fill="#e3d3ad" stroke="#2c3e50" stroke-width="1"/>
+  <ellipse cx="6.4" rx="4.7" ry="3.7" fill="#e3d3ad" stroke="#2c3e50" stroke-width="1"/>
+  <circle cx="4.4" cy="-4.1" r="2.1" fill="#e3d3ad" stroke="#2c3e50" stroke-width=".9"/>
+  <circle cx="4.4" cy="4.1" r="2.1" fill="#e3d3ad" stroke="#2c3e50" stroke-width=".9"/>
+  <circle cx="8.5" cy="-1.4" r=".8" fill="#2c3e50"/>
+  <circle cx="8.5" cy="1.4" r=".8" fill="#2c3e50"/>
+  <circle cx="11.2" r=".9" fill="#c97b6a"/>
+</g></g>'''
+
+
 @dataclass(frozen=True)
 class Stamp:
     number: str
@@ -468,6 +540,9 @@ STAMPS = (
     Stamp('12', 'ctf365', 'CTF365', ('#2c4763', '#1a3149'),
           'Кодовый диск сейфа проворачивается, дверь открывается, внутри поднимается флаг.',
           vault, 28),
+    Stamp('13', 'datsescape', 'DatsEscape', ('#37324f', '#211e33'),
+          'Мышь пробирается по круглому лабиринту к выходу в центре и возвращается.',
+          maze),
 )
 
 

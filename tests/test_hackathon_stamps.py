@@ -6,6 +6,12 @@ from xml.etree import ElementTree as ET
 
 from tools.print_hackathons import OUT, ROOT, STAMPS, render
 
+# Карточки, которые ведут в альбом, а не в репозиторий.
+OWN_CARDS = {
+    'CTF365': 'exhibits/ctf365-certificate.pdf',
+    'DatsEscape': 'exhibits/datsescape-certificate.pdf',
+}
+
 
 class Gallery(HTMLParser):
     def __init__(self):
@@ -59,6 +65,8 @@ class StampTests(unittest.TestCase):
             ('AI Challenge 2026', 'ai-challenge.svg', ['https://aiijc.com/ru/'], ['QAOA']),
             ('«Кибербезопасность в финансах» 2026', 'ctf365.svg',
              ['https://365.hackerlab.pro'], ['CTF365']),
+            ('DatsEscape 2026', 'datsescape.svg',
+             ['https://gamethon.datsteam.dev/datsescape'], ['DatsEscape']),
         ]
         by_name = {stamp.name: stamp for stamp in STAMPS}
         self.assertCountEqual([name for *_, names in events for name in names], by_name.keys())
@@ -77,9 +85,8 @@ class StampTests(unittest.TestCase):
             for name, card in zip(names, group['cards']):
                 with self.subTest(stamp=name):
                     stamp = by_name[name]
-                    if name == 'CTF365':
-                        # Единственная карточка, ведущая в альбом, а не в репозиторий.
-                        self.assertEqual(card['href'], 'exhibits/ctf365-certificate.pdf')
+                    if name in OWN_CARDS:
+                        self.assertEqual(card['href'], OWN_CARDS[name])
                         self.assertTrue((ROOT / card['href']).is_file())
                     else:
                         self.assertEqual(card['href'], 'https://github.com/overbaffe1/' + name)

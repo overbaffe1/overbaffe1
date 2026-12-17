@@ -11,7 +11,7 @@
 
 Я пишу на Python(и не только), строю 3D-сцены, разбираю журналы ИИ-агентов и участвую в хакатонах пока учусь в магистратуре.
 
-**В альбоме:** [01 · Маяк](#01--маяк-на-слайде) · [02 · Кристалл](#02--восемь-граней-внутри-readme) · [03–12 · Хакатоны](#участие-в-хакатонах)
+**В альбоме:** [01 · Маяк](#01--маяк-на-слайде) · [02 · Кристалл](#02--восемь-граней-внутри-readme) · [03–13 · Хакатоны](#участие-в-хакатонах)
 
 ## 01 · Маяк на слайде
 
@@ -159,6 +159,17 @@ endsolid field_crystal
   <a href="exhibits/ctf365-certificate.pdf"><picture>
     <source media="(prefers-reduced-motion: no-preference)" srcset="assets/hackathons/12-ctf365.svg">
     <img src="assets/hackathons/12-ctf365-still.svg" width="268" alt="12 · CTF365">
+  </picture></a>
+</p>
+
+<h3 align="center"><picture><img src="art/dividers/datsescape.svg" width="640" alt=""></picture><br><a href="https://gamethon.datsteam.dev/datsescape">DatsEscape 2026</a></h3>
+
+<p align="center">Онлайн-геймтон DatsTeam: отряд мышей в круглом лабиринте — собирай монеты и сыр, находи выход в центре. 226-е место из 788 участников. Клик по марке открывает сертификат участника.</p>
+
+<p align="center">
+  <a href="exhibits/datsescape-certificate.pdf"><picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="assets/hackathons/13-datsescape.svg">
+    <img src="assets/hackathons/13-datsescape-still.svg" width="268" alt="13 · DatsEscape">
   </picture></a>
 </p>
 
