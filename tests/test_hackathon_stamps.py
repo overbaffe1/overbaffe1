@@ -10,6 +10,7 @@ from tools.print_hackathons import OUT, ROOT, STAMPS, render
 OWN_CARDS = {
     'CTF365': 'exhibits/ctf365-certificate.pdf',
     'DatsEscape': 'exhibits/datsescape-certificate.pdf',
+    'Лига ЦТФ': 'exhibits/ligactf-certificate.pdf',
 }
 
 
@@ -67,6 +68,8 @@ class StampTests(unittest.TestCase):
              ['https://365.hackerlab.pro'], ['CTF365']),
             ('DatsEscape 2026', 'datsescape.svg',
              ['https://gamethon.datsteam.dev/datsescape'], ['DatsEscape']),
+            ('«Лига ЦТФ» 2026/27', 'ligactf.svg',
+             ['https://лигацтф.рус/'], ['Лига ЦТФ']),
         ]
         by_name = {stamp.name: stamp for stamp in STAMPS}
         self.assertCountEqual([name for *_, names in events for name in names], by_name.keys())
