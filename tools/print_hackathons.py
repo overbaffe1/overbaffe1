@@ -513,6 +513,40 @@ def maze(m):
 </g></g>'''
 
 
+def league(m):
+    # Five columns of the season: each falls flat, then rises again in turn
+    # while the superfinal star keeps shining above the last one.
+    heights = (24, 36, 48, 60, 72)
+    centers = (52, 96, 140, 184, 228)
+    bars = []
+    for i, (cx, h) in enumerate(zip(centers, heights)):
+        drop, rise = .04 + i * .05, .40 + i * .09
+        grow = m.tween('scale', ['1 1', '1 1', '1 0', '1 0', '1 1', '1 1'], 10,
+                       transform=True,
+                       times=[0, drop, drop + .06, rise, rise + .10, 1], eased=True)
+        ink = '#d9a05b' if i == 4 else '#5d82b8'
+        bars.append(f'<g transform="translate({cx} 100)"><g transform="scale(1 1)">{grow}'
+                    f'<rect x="-14" y="{-h}" width="28" height="{h}" rx="3" fill="{ink}" stroke="#e9d7b1" stroke-width="1.3"/>'
+                    f'<circle cy="{-h}" r="3.2" fill="#e9d7b1"/></g></g>')
+    spin = m.turn(0, 360, 26)
+    shine = m.tween('scale', ['1 1', '1 1', '1.14 1.14', '1 1'], 2.6, transform=True,
+                    times=[0, .55, .75, 1], eased=True)
+    star = ('M0-11 2.7-3.7 10.5-3.4 4.4 1.4 6.5 8.9 0 4.6 -6.5 8.9 -4.4 1.4 '
+            '-10.5-3.4 -2.7-3.7Z')
+    return f'''<g fill="none" stroke="#e9d7b1" stroke-width=".7" opacity=".2" stroke-dasharray="3 5">
+  <path d="M28 84h264M28 60h264M28 36h264"/>
+</g>
+<path d="M52 76 96 64 140 52 184 40 228 28" fill="none" stroke="#e9d7b1" stroke-width=".8" stroke-dasharray="2 4" opacity=".6"/>
+<path d="M20 100.5h284" stroke="#9fb4c4" stroke-width=".9" opacity=".55"/>
+<g fill="none" stroke="#8fa8bd" stroke-width=".8" opacity=".5">
+  <path d="M18 40v9m-4.5-4.5h9M286 30v9m-4.5-4.5h9M296 84v9m-4.5-4.5h9"/>
+</g>
+{''.join(bars)}
+<g transform="translate(228 14)"><g>{spin}<g transform="scale(1 1)">{shine}
+  <path d="{star}" fill="#f3d9a0" stroke="#b5764a" stroke-width=".9" stroke-linejoin="round"/>
+</g></g></g>'''
+
+
 @dataclass(frozen=True)
 class Stamp:
     number: str
@@ -543,6 +577,9 @@ STAMPS = (
     Stamp('13', 'datsescape', 'DatsEscape', ('#37324f', '#211e33'),
           'Мышь пробирается по круглому лабиринту к выходу в центре и возвращается.',
           maze),
+    Stamp('14', 'ligactf', 'Лига ЦТФ', ('#1f2f52', '#131e38'),
+          'Пять столбцов растут по очереди — раунды сезона; над последним сияет звезда суперфинала.',
+          league),
 )
 
 

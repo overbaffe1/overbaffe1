@@ -11,7 +11,7 @@
 
 Я пишу на Python(и не только), строю 3D-сцены, разбираю журналы ИИ-агентов и участвую в хакатонах пока учусь в магистратуре.
 
-**В альбоме:** [01 · Маяк](#01--маяк-на-слайде) · [02 · Кристалл](#02--восемь-граней-внутри-readme) · [03–13 · Хакатоны](#участие-в-хакатонах)
+**В альбоме:** [01 · Маяк](#01--маяк-на-слайде) · [02 · Кристалл](#02--восемь-граней-внутри-readme) · [03–14 · Хакатоны](#участие-в-хакатонах)
 
 ## 01 · Маяк на слайде
 
@@ -170,6 +170,17 @@ endsolid field_crystal
   <a href="exhibits/datsescape-certificate.pdf"><picture>
     <source media="(prefers-reduced-motion: no-preference)" srcset="assets/hackathons/13-datsescape.svg">
     <img src="assets/hackathons/13-datsescape-still.svg" width="268" alt="13 · DatsEscape">
+  </picture></a>
+</p>
+
+<h3 align="center"><picture><img src="art/dividers/ligactf.svg" width="640" alt=""></picture><br><a href="https://лигацтф.рус/">«Лига ЦТФ» 2026/27</a></h3>
+
+<p align="center">Всероссийская студенческая лига: пять онлайн-раундов сезона и суперфинал в Москве. Команда «Вайбкодеры» — 26-е место из 102 в Раунде 1: 10 734 балла и 19 задач. Клик по марке открывает сертификат участника.</p>
+
+<p align="center">
+  <a href="exhibits/ligactf-certificate.pdf"><picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="assets/hackathons/14-ligactf.svg">
+    <img src="assets/hackathons/14-ligactf-still.svg" width="268" alt="14 · Лига ЦТФ">
   </picture></a>
 </p>
 

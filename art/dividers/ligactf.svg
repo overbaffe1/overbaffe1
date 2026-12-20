@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="60" viewBox="0 0 640 60" role="img" aria-labelledby="title desc">
+  <title id="title">«Лига ЦТФ» 2026/27 · виньетка</title>
+  <desc id="desc">Лента рейтинга: пять столбцов растут к пунктирной линии восхождения; в центре — медальон со звездой суперфинала.</desc>
+  <defs>
+    <linearGradient id="night" x2="1"><stop stop-color="#2a3f66"/><stop offset="1" stop-color="#131e38"/></linearGradient>
+    <clipPath id="band"><path d="M12 30 46 14h548l34 16-34 16H46Z"/></clipPath>
+  </defs>
+  <path d="M12 30 46 14h548l34 16-34 16H46Z" fill="url(#night)" stroke="#a9947b" stroke-width="1.3"/>
+  <g clip-path="url(#band)">
+    <g fill="none" stroke="#e9d7b1" stroke-width=".7" opacity=".22" stroke-dasharray="3 5">
+      <path d="M20 24h600M20 38h600"/>
+    </g>
+    <g fill="#5d82b8" stroke="#e9d7b1" stroke-width=".9">
+      <rect x="66" y="34" width="14" height="14" rx="1.5"/>
+      <rect x="96" y="28" width="14" height="20" rx="1.5"/>
+      <rect x="126" y="22" width="14" height="26" rx="1.5"/>
+      <rect x="156" y="17" width="14" height="31" rx="1.5"/>
+    </g>
+    <rect x="186" y="13" width="14" height="35" rx="1.5" fill="#d9a05b" stroke="#e9d7b1" stroke-width=".9"/>
+    <path d="M73 30 103 24 133 18 163 13 193 9" fill="none" stroke="#e9d7b1" stroke-width=".8" stroke-dasharray="2 4" opacity=".7"/>
+    <g fill="#5d82b8" stroke="#e9d7b1" stroke-width=".9">
+      <rect x="440" y="34" width="14" height="14" rx="1.5"/>
+      <rect x="470" y="28" width="14" height="20" rx="1.5"/>
+      <rect x="500" y="22" width="14" height="26" rx="1.5"/>
+      <rect x="530" y="17" width="14" height="31" rx="1.5"/>
+    </g>
+    <rect x="560" y="13" width="14" height="35" rx="1.5" fill="#d9a05b" stroke="#e9d7b1" stroke-width=".9"/>
+    <path d="M447 30 477 24 507 18 537 13 567 9" fill="none" stroke="#e9d7b1" stroke-width=".8" stroke-dasharray="2 4" opacity=".7"/>
+  </g>
+  <g transform="translate(320 30)">
+    <circle r="24" fill="#e7d5b3" stroke="#a18b76"/>
+    <circle r="21" fill="#1b2b4a" stroke="#837c76"/>
+    <path d="M0-13.5 3.3-4.5 12.7-4.1 5.2 2.1 7.9 11.2 0 6.2-7.9 11.2-5.2 2.1-12.7-4.1-3.3-4.5Z" fill="#f3d9a0" stroke="#b5764a" stroke-width="1" stroke-linejoin="round"/>
+    <g fill="#e9d7b1">
+      <circle cx="-14" cy="-11" r="1"/><circle cx="15" cy="-9" r="1"/><circle cx="13" cy="12" r=".9"/>
+    </g>
+  </g>
+</svg>
